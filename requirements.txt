@@ -1,0 +1,10 @@
+fastapi==0.136.1
+pydentic==0.0.1.dev3
+routes==2.5.1
+
+# made a virtualmashine(?):
+# python -m venv env   
+# env\Scripts\activate
+
+#install dependecies: 
+#pip install -r requirements.txt
