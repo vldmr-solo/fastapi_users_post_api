@@ -1,12 +1,11 @@
 from fastapi import APIRouter
 
-from data import users
-from models import UserData
+from data import users, posts
 
-router = APIRouter()
+router = APIRouter(prefix="/users")
 
 
-@router.get("/users")
+@router.get("")
 def get_users():
     return users
     
@@ -21,3 +20,14 @@ def get_user(id: int):
         "status": "error",
         "error": "user not found"
     }
+
+
+@router.get("/{id}/post")
+def get_user_posts(id: int):
+    result = []
+
+    for post in posts:
+        if post["user_id"] == id:
+            result.append(post)
+
+    return result
